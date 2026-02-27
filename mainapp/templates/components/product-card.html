@@ -1,0 +1,66 @@
+{% load static %}
+<a href="#" class="flex flex-col product-item transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-xl"
+    data-category-id="{{ product.category_id }}" data-product-id="{{ product.id }}">
+
+    <div class="overflow-hidden">
+        <img src="{{ product.image }}" alt="{{ product.name }}"
+            class="w-full h-[270px] object-cover transition-transform duration-500 hover:scale-105">
+    </div>
+
+    <div class="flex flex-col gap-[3px] mt-[10px] mb-[14.91px]">
+        <div class="flex justify-between">
+            <h3 class="font-sans font-normal text-sm leading-none text-[#545454]">
+                {{ product.name }}
+            </h3>
+            <button type="button" class="favorite-btn" aria-label="Add to favorites" data-product-id="{{ product.id }}">
+                <svg class="favorite-icon favorite-off w-[25px] h-[21px] fill-[#4E4E4E] transition-all hover:fill-[#ff6666]">
+                    <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-heart-empty"></use>
+                </svg>
+                <svg class="favorite-icon favorite-on hidden w-[26px] h-[22px] fill-[#ff6666]">
+                    <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-heart-full"></use>
+                </svg>
+            </button>
+        </div>
+
+        {% if product.available %}
+        <p class="font-sans text-[10px] text-[#747474]">В наявності</p>
+        {% else %}
+        <p class="font-sans text-[10px] text-[#747474]">Немає в наявності</p>
+        {% endif %}
+    </div>
+
+    <div class="flex justify-between">
+        {% if product.price_without_discount == product.price %}
+        <span class="font-inter text-sm text-[#545454]">
+            {{ product.price }} UAH
+        </span>
+        {% else %}
+        <div class="flex items-center gap-[5px]">
+            <span class="font-inter text-sm text-[#545454]">
+                {{ product.price }} UAH
+            </span>
+            <span class="font-inter text-sm text-[#9A9A9A] line-through">
+                {{ product.price_without_discount }} UAH
+            </span>
+        </div>
+        {% endif %}
+
+        <div class="flex items-center gap-[3px]">
+            {% for s in product.stars %}
+            {% if s == "full" %}
+            <svg class="w-[12px] h-[12px] fill-[#2E2E2E]">
+                <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-star-full"></use>
+            </svg>
+            {% elif s == "half" %}
+            <svg class="w-[12px] h-[12px] fill-[#2E2E2E]">
+                <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-star-half"></use>
+            </svg>
+            {% else %}
+            <svg class="w-[12px] h-[12px] fill-[#2E2E2E]">
+                <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-star-empty"></use>
+            </svg>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</a>

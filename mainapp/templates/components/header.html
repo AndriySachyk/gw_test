@@ -1,0 +1,309 @@
+{% load static %}
+<header class="flex flex-col gap-[6px] md:pb-[13px] md:pt-[5px]">
+    <nav class="px-[10px] hidden md:block md:px-[20px] xl:px-[100px] max-w-[1440px] w-full mx-auto">
+        <ul class="flex gap-[23px] items-center font-sans font-normal text-[15px] leading-[36px] text-[#333333]">
+            <li><a class="relative text-[#333333]
+          transition-colors duration-300
+          hover:text-black
+          after:absolute after:left-0 after:-bottom-1
+          after:h-[1px] after:w-0 after:bg-black
+          after:transition-all after:duration-300
+          hover:after:w-full" href="#">Про нас</a></li>
+            <li><a class="relative text-[#333333]
+          transition-colors duration-300
+          hover:text-black
+          after:absolute after:left-0 after:-bottom-1
+          after:h-[1px] after:w-0 after:bg-black
+          after:transition-all after:duration-300
+          hover:after:w-full" href="#">Відгуки</a></li>
+            <li><a class="relative text-[#333333]
+          transition-colors duration-300
+          hover:text-black
+          after:absolute after:left-0 after:-bottom-1
+          after:h-[1px] after:w-0 after:bg-black
+          after:transition-all after:duration-300
+          hover:after:w-full" href="#">Оплата та доставка</a></li>
+            <li><a class="relative text-[#333333]
+          transition-colors duration-300
+          hover:text-black
+          after:absolute after:left-0 after:-bottom-1
+          after:h-[1px] after:w-0 after:bg-black
+          after:transition-all after:duration-300
+          hover:after:w-full" href="#">Обмін та повернення</a></li>
+            <li><a class="relative text-[#333333]
+          transition-colors duration-300
+          hover:text-black
+          after:absolute after:left-0 after:-bottom-1
+          after:h-[1px] after:w-0 after:bg-black
+          after:transition-all after:duration-300
+          hover:after:w-full" href="#">Блог</a></li>
+        </ul>
+    </nav>
+    <div class="  border-t border-b border-[#A6A6A6] ">
+        <div class="px-[10px] md:px-[20px] xl:px-[100px] py-[10px] flex justify-between gap-[20px] items-center max-w-[1440px] w-full mx-auto">
+
+            <div class="md:w-[420px] flex items-center  gap-[20px]">
+                <a href="tel:+380110110101" class="group rounded-full  transition">
+                    <svg class="w-[24px] h-[24px] text-[#2E2E2E] transition group-hover:scale-110">
+                        <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-phone"></use>
+                    </svg>
+                </a>
+                <span class="flex gap-[3px] items-center hidden md:flex">
+                    <span class="font-roboto font-light text-base leading-[23.59px] text-black">UA</span>
+                    <img src="{% static 'mainapp/icons/decoration_line.svg' %}" alt="line" class="block">
+                    <span class="font-roboto font-light text-[11px] text-black">EN</span>
+                </span>
+            </div>
+            <a class="font-sans font-normal text-[32px] text-[#000000]" href="{% url 'index' %}">LOGO</a>
+            <button class="md:hidden" id="mobile-menu-toggle">
+                <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+            <div class="w-[420px] flex items-center  gap-[20px] hidden md:flex">
+                <label for="search-input" class="relative w-full" id="search-wrap">
+                    <input type="text" name="search" id="search-input" placeholder="" autocomplete="off"
+                    class="w-full bg-[#F4F4F4] font-noto font-light text-sm leading-none text-black p-[9px] focus:outline-none focus:ring-1 focus:ring-[#333333]">
+                    
+                    <svg class="w-[22px] h-[22px] absolute right-[13px] top-1/2 transform -translate-y-1/2 text-[#333333]">
+                        <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-search"></use>
+                    </svg>
+                    <span id="search-dropdown"
+                    class="absolute left-[-77px] top-[140%] right-0 bg-white shadow-lg border border-gray-200 z-50
+                    opacity-0 invisible translate-y-2
+                    transition-all duration-200 ease-out p-[30px] min-h-[250px] flex flex-col gap-[20px] items-center justify-center">
+                    <span id="search-results" class="max-h-[555px] overflow-auto flex flex-col gap-[20px] w-full"></span>
+                    
+                    <span id="search-footer" class="w-full text-center">
+                        <a id="search-view-all" href="/"
+                        class="flex items-center justify-center font-roboto font-light text-[#000000] text-sm text-center h-[40px]  border border-[#54545480] hover:bg-gray-50">
+                        Переглянути всі результати
+                    </a>
+                </span>
+            </span>
+        </label>
+        <div class="flex  gap-[20px] items-center">
+            <a href="#" class="group rounded-full  transition">
+                <svg class="w-[26px] h-[22px] text-black transition group-hover:scale-110">
+                    <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-heart-empty"></use>
+                </svg>
+            </a>
+            <a href="#" class="group rounded-full  transition">
+                <svg class="w-[18px] h-[22px] text-black transition group-hover:scale-110">
+                    <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-user"></use>
+                </svg>
+            </a>
+            <a href="#" class="group rounded-full  transition">
+                <svg class="w-[20px] h-[22px] text-black transition group-hover:scale-110">
+                    <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-cart"></use>
+                </svg>
+            </a>
+        </div>
+    </div>
+</div>
+</div>
+    <div class="relative hidden md:block">
+        <nav class="flex items-center justify-center gap-8 py-2 text-[12px] tracking-wide text-[#2E2E2E]">
+            <button type="button" class="js-menu-btn uppercase">Жінкам</button>
+            <button type="button" class="js-menu-btn uppercase">Чоловікам</button>
+            <button type="button" class="js-menu-btn uppercase">Дітям</button>
+            <button type="button" class="js-menu-btn uppercase">Аксесуари</button>
+        </nav>
+        <div id="megaMenu" class="absolute left-1/2 top-full z-50 w-[520px] -translate-x-1/2 bg-white shadow-lg
+                    opacity-0 -translate-y-2 pointer-events-none
+                    transition duration-200 ease-out">
+            <div class="grid grid-cols-[1fr_1px_1fr] p-[30px] gap-[20px]">
+                <ul class="flex flex-col gap-[20px] text-[#2B2D60]">
+                    <li>
+                        <button type="button"
+                            class="js-mega-item flex items-center justify-between w-full font-noto font-bold text-sm leading-none"
+                            data-target="submenu-1">
+                            <span>Одяг</span>
+                            <svg class="w-[6px] h-[6px] text-[#2B2D60]">
+                                <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-arrow-small"></use>
+                            </svg>
+                        </button>
+                    </li>
+                    <li>
+                        <a href="#"
+                            class="block text-[14px] text-[#2E2E2E] hover:underline font-noto font-bold text-sm leading-none">
+                            Подарункові сертифікати
+                        </a>
+                    </li>
+                    <li>
+                        <button type="button"
+                            class="js-mega-item flex items-center justify-between w-full font-noto font-bold text-sm leading-none"
+                            data-target="submenu-2">
+                            <span>Взуття</span>
+
+                            <svg class="w-[6px] h-[6px] text-[#2B2D60]">
+                                <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-arrow-small"></use>
+                            </svg>
+                        </button>
+                    </li>
+                </ul>
+                <div class="bg-[#676767]"></div>
+                <div class="">
+                    <div class="">
+                        <ul id="submenu-1" class="js-submenu flex flex-col gap-[15px] ">
+                            <li><a class="block  hover:underline font-noto font-normal text-[#262626] text-sm"
+                                    href="#">Футболки та топи</a></li>
+                            <li><a class="block  hover:underline font-noto font-normal text-[#262626] text-sm"
+                                    href="#">Сорочки та блузи</a></li>
+                            <li><a class="block  hover:underline font-noto font-normal text-[#262626] text-sm"
+                                    href="#">Светри та худі</a></li>
+                            <li><a class="block  hover:underline font-noto font-normal text-[#262626] text-sm"
+                                    href="#">Сукні</a></li>
+                            <li><a class="block  hover:underline font-noto font-normal text-[#262626] text-sm"
+                                    href="#">Штани та джинси</a></li>
+                        </ul>
+                        <ul id="submenu-2" class="js-submenu hidden  flex flex-col gap-[15px] ">
+                            <li><a class="block  hover:underline font-noto font-normal text-[#262626] text-sm"
+                                    href="#">Кросівки</a></li>
+                            <li><a class="block  hover:underline font-noto font-normal text-[#262626] text-sm"
+                                    href="#">Черевики</a></li>
+                            <li><a class="block  hover:underline font-noto font-normal text-[#262626] text-sm"
+                                    href="#">Туфлі</a></li>
+                            <li><a class="block  hover:underline font-noto font-normal text-[#262626] text-sm"
+                                    href="#">Сандалі</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</header>
+
+    <!-- ============== Mobile menu ============== -->
+    <div id="mobileMenuOverlay"
+        class="fixed inset-0 z-[60] bg-black/40 opacity-0 invisible transition-opacity duration-200 md:hidden">
+    </div>
+    
+    <aside id="mobileMenu" class="fixed top-0 left-0 z-[70] h-full w-[86%] max-w-[360px] bg-white
+                      -translate-x-full transition-transform duration-200 md:hidden
+                      flex flex-col overflow-y-auto">
+        <!-- Top -->
+        <div class="flex items-center justify-between px-4 py-4 border-b border-[#A6A6A6] sticky top-0 bg-white z-10">
+            <a class="font-sans font-normal text-[22px] text-[#000000]" href="{% url 'index' %}">LOGO</a>
+    
+            <button id="mobile-menu-close" class="p-2">
+                <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+    
+        <div class="px-4 py-4 border-b border-gray-200">
+            <label id="mobile-search-wrap" class="relative block w-full">
+                <input id="mobile-search-input" type="text" autocomplete="off" class="w-full bg-[#F4F4F4] font-noto font-light text-sm leading-none text-black p-[9px]
+                     focus:outline-none focus:ring-1 focus:ring-[#333333]" placeholder="Пошук">
+        
+                <svg class="w-[22px] h-[22px] absolute right-[13px] top-1/2 -translate-y-1/2 text-[#333333]">
+                    <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-search"></use>
+                </svg>
+        
+                <!-- dropdown (mobile) -->
+                <span id="mobile-search-dropdown" class="absolute left-0 top-[calc(100%+8px)] right-0 bg-white shadow-lg border border-gray-200 z-50
+                     opacity-0 invisible translate-y-2 transition-all duration-200 ease-out
+                     p-4 min-h-[160px] flex flex-col gap-3 justify-center items-center">
+        
+                    <span id="mobile-search-results" class="max-h-[320px] overflow-auto flex flex-col gap-3 w-full"></span>
+        
+                    <span id="mobile-search-footer" class="w-full text-center hidden">
+                        <a id="mobile-search-view-all" href="/" class="flex items-center justify-center font-roboto font-light text-[#000000] text-sm
+                         h-[40px] border border-[#54545480] hover:bg-gray-50">
+                            Переглянути всі результати
+                        </a>
+                    </span>
+                </span>
+            </label>
+        </div>
+    
+        <!-- Links -->
+        <nav class="px-4 py-4 flex flex-col gap-3">
+            <a class="py-2 border-b border-gray-100" href="#">Про нас</a>
+            <a class="py-2 border-b border-gray-100" href="#">Відгуки</a>
+            <a class="py-2 border-b border-gray-100" href="#">Оплата та доставка</a>
+            <a class="py-2 border-b border-gray-100" href="#">Обмін та повернення</a>
+            <a class="py-2 border-b border-gray-100" href="#">Блог</a>
+        </nav>
+    
+        <!-- Catalog (accordion) -->
+        <div class="px-4 pt-2 pb-6 border-t border-gray-200">
+            <div class="text-xs uppercase tracking-wide text-gray-500 mb-3">Каталог</div>
+    
+            <button type="button"
+                class="mobile-acc-btn w-full flex items-center justify-between py-3 border-b border-gray-100"
+                data-target="m-sub-1">
+                <span>Жінкам</span>
+                <span class="text-xl leading-none">+</span>
+            </button>
+            <div id="m-sub-1" class="mobile-acc hidden pl-3 py-2">
+                <a class="block py-2 text-sm" href="#">Одяг</a>
+                <a class="block py-2 text-sm" href="#">Взуття</a>
+                <a class="block py-2 text-sm" href="#">Аксесуари</a>
+            </div>
+    
+            <button type="button"
+                class="mobile-acc-btn w-full flex items-center justify-between py-3 border-b border-gray-100"
+                data-target="m-sub-2">
+                <span>Чоловікам</span>
+                <span class="text-xl leading-none">+</span>
+            </button>
+            <div id="m-sub-2" class="mobile-acc hidden pl-3 py-2">
+                <a class="block py-2 text-sm" href="#">Одяг</a>
+                <a class="block py-2 text-sm" href="#">Взуття</a>
+                <a class="block py-2 text-sm" href="#">Аксесуари</a>
+            </div>
+    
+            <button type="button"
+                class="mobile-acc-btn w-full flex items-center justify-between py-3 border-b border-gray-100"
+                data-target="m-sub-3">
+                <span>Дітям</span>
+                <span class="text-xl leading-none">+</span>
+            </button>
+            <div id="m-sub-3" class="mobile-acc hidden pl-3 py-2">
+                <a class="block py-2 text-sm" href="#">Одяг</a>
+                <a class="block py-2 text-sm" href="#">Взуття</a>
+                <a class="block py-2 text-sm" href="#">Іграшки</a>
+            </div>
+    
+            <button type="button"
+                class="mobile-acc-btn w-full flex items-center justify-between py-3 border-b border-gray-100"
+                data-target="m-sub-4">
+                <span>Аксесуари</span>
+                <span class="text-xl leading-none">+</span>
+            </button>
+            <div id="m-sub-4" class="mobile-acc hidden pl-3 py-2">
+                <a class="block py-2 text-sm" href="#">Сумки</a>
+                <a class="block py-2 text-sm" href="#">Прикраси</a>
+            </div>
+        </div>
+    
+        <!-- Bottom icons -->
+        <div class="mt-auto sticky bottom-0 left-0 right-0 bg-white px-4 py-4 border-t border-gray-200 flex items-center justify-between">
+            <a href="#" class="p-2">
+                <svg class="w-[26px] h-[22px] text-black">
+                    <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-heart-empty"></use>
+                </svg>
+            </a>
+            <a href="#" class="p-2">
+                <svg class="w-[18px] h-[22px] text-black">
+                    <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-user"></use>
+                </svg>
+            </a>
+            <a href="#" class="p-2">
+                <svg class="w-[20px] h-[22px] text-black">
+                    <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-cart"></use>
+                </svg>
+            </a>
+            <a href="tel:+380110110101" class="p-2">
+                <svg class="w-[24px] h-[24px] text-[#2E2E2E]">
+                    <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-phone"></use>
+                </svg>
+            </a>
+        </div>
+    </aside>

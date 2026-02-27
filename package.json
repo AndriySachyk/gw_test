@@ -1,0 +1,29 @@
+{
+  "name": "gw_test",
+  "version": "1.0.0",
+  "description": "1. **Клонуйте репозиторій**\r    ```bash\r    git clone <URL_РЕПОЗИТОРІЮ>\r    cd gw_test\r    ```",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tailwindcss -i ./mainapp/static/mainapp/css/input.css -o ./mainapp/static/mainapp/css/app.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/serdtsekol1/gw_test.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/serdtsekol1/gw_test/issues"
+  },
+  "homepage": "https://github.com/serdtsekol1/gw_test#readme",
+  "devDependencies": {
+    "autoprefixer": "^10.4.24",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.19"
+  },
+  "dependencies": {
+    "swiper": "^12.1.2"
+  }
+}

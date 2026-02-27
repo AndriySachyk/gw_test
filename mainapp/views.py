@@ -1,6 +1,7 @@
 from unicodedata import category
 from django.http import JsonResponse
 from django.shortcuts import render
+from django.views.decorators.http import require_GET
 
 main_slider = [
     {'id': 1, 'name': 'Main Slider 1', 'image': 'https://picsum.photos/600/500'},
@@ -9,9 +10,9 @@ main_slider = [
 ]
 
 categories = [
-    {'id': 1, 'name': 'Category 1', 'image': 'https://picsum.photos/600/500'},
-    {'id': 2, 'name': 'Category 2', 'image': 'https://picsum.photos/600/500'},
-    {'id': 3, 'name': 'Category 3', 'image': 'https://picsum.photos/600/500'},
+    {'id': 1, 'name': 'Новинки', 'image': 'https://picsum.photos/600/500'},
+    {'id': 2, 'name': 'Знижки', 'image': 'https://picsum.photos/600/500'},
+    {'id': 3, 'name': 'Топ продажу', 'image': 'https://picsum.photos/600/500'},
 ]
 
 products = [
@@ -59,16 +60,40 @@ products = [
 ]
 
 def index(request):
+
+    for p in products:
+        rating2 = int(round(float(p.get("rating", 0)) * 2))
+        full = rating2 // 2
+        half = rating2 % 2
+        empty = 5 - full - half
+
+        p["stars"] = (["full"] * full) + (["half"] * half) + (["empty"] * empty)
+
     return render(request, 'index.html', {'products': products, 'categories': categories, 'main_slider': main_slider})
 
+@require_GET
 def search(request):
     query = request.GET.get('query', '').strip().lower()
-    if not query:
-        return JsonResponse([], safe=False)
 
-    results = [
-        product for product in products
-        if query in product['name'].lower()
-    ][:10]
+    # мінімум 2 символи
+    if len(query) < 2:
+        return JsonResponse({"results": []})
 
-    return JsonResponse(results, safe=False)
+    found = [
+        p for p in products
+        if query in p["name"].lower()
+    ][:5]  # як на скріні 5-6
+
+    results = []
+    for p in found:
+        results.append({
+            "id": p["id"],
+            "name": p["name"],
+            "image": p["image"],
+            "price": p["price"],
+            "old_price": p["price_without_discount"] if p["price_without_discount"] != p["price"] else None,
+            "available": p["available"],
+            "url": f"/product/{p['id']}/",  # тимчасово. якщо є реальний url — підстав
+        })
+
+    return JsonResponse({"results": results})

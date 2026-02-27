@@ -1,4 +1,99 @@
-{% extends 'base.html' %}
-{% block content %}
-    <h1>GW TEST</h1>
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}   
+    <section class="relative">
+        <div class="swiper mainSwiper relative w-full h-[623px] bg-[#D9D9D9]">
+            <div class="swiper-wrapper h-full">
+                {% for s in main_slider %}
+                <div class="swiper-slide h-full">
+                    <img src="{{ s.image }}" alt="{{ s.name }}" class="w-full h-full object-cover" draggable="false">
+                </div>
+                {% endfor %}
+            </div>
+            <button type="button" class="swiper-button-prev group rotate-180 transition !text-black after:!hidden">
+                <svg class="w-6 h-6 text-black transition-colors duration-200 group-hover:text-[#999999]">
+                    <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-arrow-large"></use>
+                </svg>
+            </button>
+            <button type="button" class="swiper-button-next group transition !text-black after:!hidden">
+                <svg class="w-6 h-6 text-black transition-colors duration-200 group-hover:text-[#999999]">
+                    <use href="{% static 'mainapp/icons/sprite.svg' %}#icon-arrow-large"></use>
+                </svg>
+            </button>
+        </div>
+    </section>
+    <section class="max-w-[1210px] px-[10px] md:px-[20px] lg:px-[40px] xl:px-[100px] flex flex-col items-center gap-[30px] mx-auto pt-[50px]">
+        <div class="flex items-center gap-[50px] w-full overflow-x-auto pb-[10px] px-[10px] justify-start md:justify-center">
+            {% for category in categories %}
+                <button type="button" data-category-id="{{ category.id }}" class="font-sans category-btn text-xl font-normal text-[#A6A6A6] whitespace-nowrap">{{ category.name }}</button>
+            {% endfor %}
+        </div>
+        <div id="products-grid" data-limit="12" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[30px] w-full">
+            {% for product in products %}
+                {% include "components/product-card.html" with product=product %}
+            {% endfor %}
+        </div>
+        <button id="load-more-btn" type="button" class="font-roboto py-3 px-[69px] border border-[#545454]/50 transition-all duration-300 ease-out hover:border-[#545454]  hover:shadow-lg font-light text-sm leading-none text-[#000000]">Показати ще</button>
+    </section>
+    <section class="flex flex-col px-[10px] md:px-[20px] lg:px-[40px] xl:px-[100px] max-w-[1210px] gap-[30px] mx-auto pt-[50px] items-center">
+        <h2 class="font-mulish font-light text-2xl text-[#000000] uppercase">Lorem ipsum dolor sit amet consectetur</h2>
+        <p class="font-mulish font-normal text-[15px] text-[#000000]">Lorem ipsum dolor sit amet consectetur. Elementum massa pellentesque dui enim fames sed sem. Vivamus lobortis enim
+        semper nisl. Non accumsan cursus dictum ipsum elementum nec. Quis faucibus lorem est massa bibendum fermentum enim vitae
+        sed. Aliquet tincidunt est aliquam viverra est sagittis hac dolor. Nec eleifend ac vestibulum non et ornare nunc
+        dapibus. Sapien ultrices mi enim quis. Egestas proin posuere mauris in rutrum. Lectus faucibus in amet vivamus massa vel
+        sit vulputate. Ultricies adipiscing aliquam tellus ut libero. Consequat iaculis consectetur fermentum sed non senectus
+        tellus.
+        </br></br>
+        Quis et sed dui suspendisse tincidunt pharetra ipsum. Ac mi posuere porttitor sit sed lectus dignissim massa quam.
+        Gravida in gravida et id tincidunt. Viverra lectus venenatis montes non nibh est purus. Feugiat nulla consectetur
+        facilisis adipiscing purus eu nisi. Senectus gravida neque est morbi tristique. Ultricies gravida dui vehicula amet id
+        facilisi. Tortor in gravida in magna sagittis morbi. Aliquam consequat eu scelerisque suscipit nisl hendrerit interdum
+        malesuada sit. In consectetur curabitur est elit. Nam ut varius laoreet ultricies vulputate. Risus nunc malesuada diam
+        non massa tellus pretium. Adipiscing metus pellentesque sagittis auctor tincidunt nisl.</p>
+    </section>
+    <section class="flex flex-col max-w-[1440px] px-[10px] md:px-[20px] lg:px-[40px] xl:px-[100px] gap-[100px] mx-auto pt-[100px] pb-[50px] items-center">
+        {% if categories %}
+            {% with first_category=categories.0 %}
+                {% regroup products|dictsort:"category_id" by category_id as grouped_products %}
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-[24px] w-full items-center">
+                    <img src="{{ first_category.image }}" alt="{{ first_category.name }}" class="w-full h-[500px] object-cover">
+                    <div class="flex flex-col gap-[20px] items-center w-full max-w-[480px] mx-auto">
+                        <div class="grid grid-cols-2 gap-[20px] ">
+                            {% for group in grouped_products %}
+                                {% if group.grouper == first_category.id %}
+                                    {% for product in group.list|slice:":2" %}
+                                        {% include "components/product-card.html" with product=product %}
+                                    {% endfor %}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <a href="#" class="w-full text-[#000000] text-center font-roboto font-light text-sm leading-none py-[7px] border border-[#545454]/50 transition-all duration-300 ease-out hover:border-[#545454]  hover:shadow-lg">Перейти до категорії</a>
+                    </div>
+                    
+                </div>
+            {% endwith %}
+            {% with first_category=categories.1 %}
+                {% regroup products|dictsort:"category_id" by category_id as grouped_products %}
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-[24px] w-full items-center">
+                    <div class="flex flex-col gap-[20px] items-center w-full max-w-[480px] mx-auto">
+                        <div class="grid grid-cols-2 gap-[20px] ">
+                            {% for group in grouped_products %}
+                                {% if group.grouper == first_category.id %}
+                                    {% for product in group.list|slice:":2" %}
+                                        {% include "components/product-card.html" with product=product %}
+                                    {% endfor %}
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <a href="#" class="w-full text-[#000000] text-center font-roboto font-light text-sm leading-none py-[7px] border border-[#545454]/50 transition-all duration-300 ease-out hover:border-[#545454]  hover:shadow-lg">Перейти до категорії</a>
+                    </div>
+
+                    <img src="{{ first_category.image }}" alt="{{ first_category.name }}" class="w-full h-[500px] object-cover">
+                </div>
+            {% endwith %}
+        {% endif %}
+    </section>
+
+
 {% endblock %}

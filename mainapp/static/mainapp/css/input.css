@@ -1,0 +1,89 @@
+/* Open Sans */
+@font-face {
+    font-family: "Open Sans";
+    src: url("../fonts/open-sans/open-sans-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Open Sans";
+    src: url("../fonts/open-sans/open-sans-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Roboto */
+@font-face {
+    font-family: "Roboto";
+    src: url("../fonts/roboto/roboto-300.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Inter */
+@font-face {
+    font-family: "Inter";
+    src: url("../fonts/inter/inter-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Mulish */
+@font-face {
+    font-family: "Mulish";
+    src: url("../fonts/mulish/mulish-300.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Mulish";
+    src: url("../fonts/mulish/mulish-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Noto Sans */
+@font-face {
+    font-family: "Noto Sans";
+    src: url("../fonts/noto-sans/noto-sans-300.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.product-item {
+    transition: opacity .25s ease, transform .25s ease;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.product-item.is-hidden {
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

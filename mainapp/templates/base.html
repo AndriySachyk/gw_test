@@ -1,12 +1,25 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}gw test{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'mainapp/css/app.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/swiper/swiper-bundle.min.css' %}">
 </head>
 <body>
-    {% block content %}
-    {% endblock %}
+    {% include "components/header.html" %}
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    {% include "components/footer.html" %}
+    
+    <script src="{% static 'vendor/swiper/swiper-bundle.min.js' %}"></script>
+    <script src="{% static 'mainapp/js/main.js' %}" defer></script>
+    <script src="{% static 'mainapp/js/search.js' %}"></script>
+    <script src="{% static 'mainapp/js/favorites.js' %}"></script>
+    <script src="{% static 'mainapp/js/products.js' %}"></script>
 </body>
 </html>

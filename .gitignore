@@ -140,3 +140,10 @@ media/
 .DS_Store
 
 *.sqlite3
+
+
+
+
+venv/
+node_modules/
+.vscode/
